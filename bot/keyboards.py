@@ -5,29 +5,46 @@ from aiogram.types import (
     InlineKeyboardButton,
 )
 
-def main_menu() -> ReplyKeyboardMarkup:
-    """Main menu with commands(buttons and commands)"""
+
+translations = {
+    "add": {"ua": "➕ Додати", "de": "➕ Hinzufügen", "en": "➕ Add"},
+    "list": {"ua": "📋 Список", "de": "📋 Liste", "en": "📋 List"},
+    "delete": {"ua": "🗑 Видалити", "de": "🗑 Löschen", "en": "🗑 Delete"},
+    "tz": {"ua": "🌍 Часовий пояс", "de": "🌍 Zeitzone", "en": "🌍 Timezone"},
+    "history": {"ua": "📜 Історія", "de": "📜 Verlauf", "en": "📜 History"},
+    "stats": {"ua": "📊 Статистика", "de": "📊 Statistik", "en": "📊 Stats"},
+    "taken": {"ua": "✅ Прийняв", "de": "✅ Eingenommen", "en": "✅ Taken"},
+}
+
+
+def main_menu(lang: str = "ua") -> ReplyKeyboardMarkup:
+    """Main menu"""
     kb = ReplyKeyboardMarkup(resize_keyboard=True)
+
     kb.row(
-        KeyboardButton("➕ Додати (/add)"),
-        KeyboardButton("📋 Список (/list)")
+        KeyboardButton(f"{translations['add'][lang]} (/add)"),
+        KeyboardButton(f"{translations['list'][lang]} (/list)")
     )
+
     kb.row(
-        KeyboardButton("🗑 Видалити (/delete)"),
-        KeyboardButton("🌍 Часовий пояс (/tz)")
+        KeyboardButton(f"{translations['delete'][lang]} (/delete)"),
+        KeyboardButton(f"{translations['tz'][lang]} (/tz)")
     )
+
     kb.row(
-        KeyboardButton("📜 Історія (/history)"),
-        KeyboardButton("📊 Статистика (/stats)")
+        KeyboardButton(f"{translations['history'][lang]} (/history)"),
+        KeyboardButton(f"{translations['stats'][lang]} (/stats)")
     )
+
     return kb
 
-def taken_kb(rid: int) -> InlineKeyboardMarkup:
-    """Inline confirmation button"""
+
+def taken_kb(rid: int, lang: str = "ua") -> InlineKeyboardMarkup:
+    """'Accepted' confirmation button in the selected language'"""
     kb = InlineKeyboardMarkup()
     kb.add(
         InlineKeyboardButton(
-            text="✅ Прийняв / Eingenommen / Taken (/taken)",
+            text=translations["taken"][lang],
             callback_data=f"taken:{rid}",
         )
     )
