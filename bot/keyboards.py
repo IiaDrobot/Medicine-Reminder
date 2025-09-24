@@ -39,12 +39,11 @@ def main_menu(lang: str = "ua") -> ReplyKeyboardMarkup:
     return kb
 
 
-def taken_kb(rid: int, lang: str = "ua") -> InlineKeyboardMarkup:
-    """'Accepted' confirmation button in the selected language'"""
+def taken_kb(rid: int) -> InlineKeyboardMarkup:
     kb = InlineKeyboardMarkup()
     kb.add(
         InlineKeyboardButton(
-            text=translations["taken"][lang],
+            text="✅ Прийняв / Eingenommen / Taken",
             callback_data=f"taken:{rid}",
         )
     )
