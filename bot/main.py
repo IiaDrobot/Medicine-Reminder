@@ -54,56 +54,32 @@ def detect_lang(msg: types.Message) -> str:
 # START
 @dp.message_handler(CommandStart())
 async def start(msg: types.Message):
-"""Greeting with a picture and menu"""
     base_dir = os.path.dirname(__file__)
-    photo_path = os.path.join(base_dir, "images","meds.jpeg")
-    photo = InputFile(photo_path)  #  bot/images/
+    photo_path = os.path.join(base_dir, "images", "meds.jpeg")
+    photo = InputFile(photo_path)
+
+    lang = detect_lang(msg)
 
     await bot.send_photo(
-chat_id=msg.chat.id,
-photo=photo,
-caption=multi_text(
-"👋 Привіт! Я бот-нагадувач.\nВикористовуй меню нижче або команди (/help для довідки)",
-"👋 Hallo! Ich bin dein Erinnerungs-Bot.\nBenutze das Menü unten oder Befehle (/help für Hilfe)",
-"👋 Hello! I'm your reminder bot.\nUse the menu below or commands (/help for help)"
+        chat_id=msg.chat.id,
+        photo=photo,
+        caption=multi_text(
+            "👋 Привіт! Я бот-нагадувач.",
+            "👋 Hallo! Ich bin dein Erinnerungs-Bot.",
+            "👋 Hello! I'm your reminder bot."
         ),
-reply_markup=main_menu()
+        reply_markup=main_menu(lang)
     )
 
 
+# HELP
 @dp.message_handler(Command("help"))
 async def cmd_help(msg: types.Message):
-"""Command help"""
     await msg.answer(multi_text(
-"ℹ️ Допомога\n\n"
-        "➕ /add Назва HH:MM — додати нагадування\n"
-        "📋 /list — список нагадувань\n"
-        "🗑 /delete Назва — видалити нагадування\n"
-        "🌍 /tz Europe/Kyiv — змінити часовий пояс\n"
-        "📜 /history — історія прийомів\n"
-        "📊 /stats — статистика\n\n"
-        "📩 Питання? Пиши сюди: @ijadrobot",
-
-"ℹ️ Hilfe\n\n"
-        "➕ /add Name HH:MM — Erinnerung hinzufügen\n"
-        "📋 /list — Erinnerungen anzeigen\n"
-        "🗑 /delete Name — Erinnerung löschen\n"
-        "🌍 /tz Europe/Berlin — Zeitzone ändern\n"
-        "📜 /history — Verlauf anzeigen\n"
-        "📊 /stats — Statistik\n\n"
-        "📩 Fragen? Schreib an: @ijadrobot",
-
-
-"ℹ️ Help\n\n"
-        "➕ /add Name HH:MM — add a reminder\n"
-        "📋 /list — show reminders\n"
-        "🗑 /delete Name — delete reminder\n"
-        "🌍 /tz Europe/London — change timezone\n"
-        "📜 /history — show history\n"
-        "📊 /stats — statistics\n\n"
-        "📩 Questions? Contact: @ijadrobot"
+        "ℹ️ Допомога: /add, /list, /delete, /tz, /history, /stats",
+        "ℹ️ Hilfe: /add, /list, /delete, /tz, /history, /stats",
+        "ℹ️ Help: /add, /list, /delete, /tz, /history, /stats"
     ))
-
 
 
 def valid_hhmm(s: str) -> bool:
